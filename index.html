@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZONU! | The fast tactical card game for friends</title>
+<meta name="description" content="ZONU! is a free-to-play, fast tactical card game for 2–8 friends. Create a private room, share the code and play with voice chat, text chat and emoji reactions. Coming soon to iOS and Android." />
+<link rel="canonical" href="https://zonu.societalpro.com/" />
+<meta name="theme-color" content="#0D0A1C" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ZONU!" />
+<meta property="og:title" content="ZONU! | The fast tactical card game for friends" />
+<meta property="og:url" content="https://zonu.societalpro.com/" />
+<meta property="og:description" content="Free to play. Four forces. Seven cards. One winner. Private rooms for 2–8 players with voice chat, text chat and emoji reactions." />
+<meta property="og:image" content="https://zonu.societalpro.com/images/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="images/favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+<link href="css/bootstrap.min.css" rel="stylesheet" />
+<link href="css/style.css" rel="stylesheet" />
+<link href="css/style-2.css" rel="stylesheet" />
+<link href="css/zonu.css" rel="stylesheet" />
+</head>
+
+<body>
+<!-- Icon sprite -->
+<svg class="d-none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-angle-up" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-room" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="2" y="6" width="12" height="16" rx="2" transform="rotate(-12 8 14)"/><rect x="10" y="3" width="12" height="16" rx="2" transform="rotate(8 16 11)"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+</svg>
+
+<div class="page-wrapper">
+
+  <!-- Preloader -->
+  <div class="preloader" aria-hidden="true">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M0,1005S175,995,500,995s500,5,500,5V0H0Z"></path></svg>
+    <div class="preloader-heading">
+      <div class="load-text"><span>Z</span><span>O</span><span>N</span><span>U</span><span>!</span></div>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <div class="back-to-top-wrapper">
+    <button id="back_to_top" type="button" class="back-to-top-btn" aria-label="Back to top">
+      <svg class="zi" aria-hidden="true"><use href="#i-angle-up"/></svg>
+    </button>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header header-style-one position-absolute">
+    <div class="container">
+      <div class="header-lower">
+        <div class="inner-container">
+          <div class="main-box">
+            <div class="logo-box">
+              <div class="logo">
+                <a href="#home" class="zonu-logo" aria-label="ZONU! home"><span class="zonu-logo-mark">Z</span><span class="zonu-logo-word">ZONU<b>!</b></span></a>
+              </div>
+            </div>
+
+            <div class="nav-outer">
+              <nav class="nav main-menu" aria-label="Main">
+                <ul class="navigation onepage-nav">
+                  <li><a href="#how-it-works">How It Works</a></li>
+                  <li><a href="#deck">The Deck</a></li>
+                  <li><a href="#features">Features</a></li>
+                  <li><a href="#how-to-play">How To Play</a></li>
+                  <li><a href="#faq">FAQ</a></li>
+                  <li><a href="support.html">Support</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="action-box">
+              <div class="header-btn">
+                <a class="header-btn-main theme-btn" href="#download"><span class="btn-text">Get the app</span></a>
+              </div>
+              <button type="button" class="mobile-nav-toggler" aria-label="Open menu" aria-expanded="false">
+                <svg class="zi" aria-hidden="true"><use href="#i-bars"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+      <div class="menu-backdrop"></div>
+      <nav class="menu-box" aria-label="Mobile">
+        <div class="upper-box">
+          <div class="nav-logo">
+            <a href="#home" class="zonu-logo"><span class="zonu-logo-mark">Z</span><span class="zonu-logo-word">ZONU<b>!</b></span></a>
+          </div>
+          <button type="button" class="close-btn" aria-label="Close menu"><svg class="zi" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <ul class="navigation clearfix"><!-- Filled by js/main.js from the main menu --></ul>
+        <div class="mobile-menu-apps">
+          <a href="#download" class="theme-btn app-button" data-store="apple"><img src="images/icons/app-button-icon1.svg" alt="" /> <span class="btn-text">App Store</span></a>
+          <a href="#download" class="theme-btn app-button" data-store="google"><img src="images/icons/app-button-icon2.svg" alt="" /> <span class="btn-text">Google Play</span></a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Sticky Header -->
+    <div class="sticky-header">
+      <div class="auto-container">
+        <div class="inner-container">
+          <div class="logo">
+            <a href="#home" class="zonu-logo" aria-label="ZONU! home"><span class="zonu-logo-mark">Z</span><span class="zonu-logo-word">ZONU<b>!</b></span></a>
+          </div>
+          <div class="nav-outer">
+            <nav class="main-menu" aria-label="Sticky">
+              <div class="navbar-collapse show collapse clearfix">
+                <ul class="navigation clearfix"><!-- Filled by js/main.js --></ul>
+              </div>
+            </nav>
+            <button type="button" class="mobile-nav-toggler" aria-label="Open menu" aria-expanded="false">
+              <svg class="zi" aria-hidden="true"><use href="#i-bars"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- End Main Header -->
+
+  <main>
+
+  <!-- Banner -->
+  <section class="banner-section-two" id="home">
+    <div class="bg bg-image"><img src="images/banner/banner-bg1-1.png" alt="" /></div>
+    <div class="banner-slider">
+      <div class="banner-slide">
+        <div class="inner-container">
+          <div class="content-box" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <div class="inner-box">
+              <h1 class="title">Outplay your friends, <span>one card at a time</span></h1>
+              <div class="text">ZONU! is a free-to-play, fast tactical card game for 2–8 players. Open a private room, share the code and battle it out with voice chat, text chat and emoji reactions.</div>
+              <div class="button-box">
+                <a href="#download" class="btn-style-five theme-btn">Download now <svg class="zi ms-2" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a href="#how-to-play" class="play-now banner-play-btn">
+                  <span class="icon"><svg class="zi" aria-hidden="true"><use href="#i-play"/></svg></span>
+                  Learn the rules
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero visual -->
+          <div class="image-box hero-stage" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400" aria-hidden="true">
+            <div class="hero-card hero-card-left">
+              <div class="zcard" data-force="army" style="--w:150px"><span class="zcard-corner">+2</span><span class="zcard-emblem"><span class="zcard-icon">⚔️</span><span class="zcard-value">+2</span></span><span class="zcard-name">Strike</span><span class="zcard-corner is-bottom">+2</span></div>
+            </div>
+            <div class="hero-card hero-card-right">
+              <div class="zcard" data-force="wild" style="--w:150px"><span class="zcard-corner">★</span><span class="zcard-emblem"><span class="zcard-icon">💣</span></span><span class="zcard-name">Bombard</span><span class="zcard-corner is-bottom">★</span></div>
+            </div>
+
+            <div class="zphone hero-phone">
+              <div class="zphone-screen">
+                <div class="zphone-status"><span>9:41</span><span class="zphone-notch"></span><span>●●●</span></div>
+                <div class="game-topbar"><span class="pill">Room <b>BRAVO</b></span><span class="pill">Round 2</span></div>
+                <div class="game-opponents">
+                  <div class="seat is-speaking"><span class="avatar" style="--a:#4D84FF">M</span><span class="seat-name">Maya</span><span class="seat-count">3</span></div>
+                  <div class="seat is-turn"><span class="avatar" style="--a:#02DF82">J</span><span class="seat-name">Jay</span><span class="seat-count">1</span><span class="seat-flag">ZONU!</span></div>
+                  <div class="seat"><span class="avatar" style="--a:#FFB020">L</span><span class="seat-name">Leo</span><span class="seat-count">5</span></div>
+                </div>
+                <div class="game-table">
+                  <div class="zcard-back" style="--w:62px"><span>ZONU!</span></div>
+                  <div class="zcard" data-force="navy" style="--w:70px"><span class="zcard-corner">7</span><span class="zcard-emblem"><span class="zcard-icon">⚓</span><span class="zcard-value">7</span></span><span class="zcard-name">Navy</span><span class="zcard-corner is-bottom">7</span></div>
+                </div>
+                <div class="game-force"><span class="pill pill-navy">⚓ Navy active</span><span class="pill">↻</span></div>
+                <div class="game-catch"><span class="pill pill-alert">🚩 Catch Jay!</span></div>
+                <div class="game-hand">
+                  <div class="zcard" data-force="navy" style="--w:54px"><span class="zcard-corner">3</span><span class="zcard-emblem"><span class="zcard-icon">⚓</span><span class="zcard-value">3</span></span><span class="zcard-name">Navy</span></div>
+                  <div class="zcard" data-force="air" style="--w:54px"><span class="zcard-corner">7</span><span class="zcard-emblem"><span class="zcard-icon">✈️</span><span class="zcard-value">7</span></span><span class="zcard-name">Air</span></div>
+                  <div class="zcard is-lifted" data-force="cyber" style="--w:54px"><span class="zcard-corner">🛡️</span><span class="zcard-emblem"><span class="zcard-icon">🛡️</span></span><span class="zcard-name">Armor</span></div>
+                  <div class="zcard" data-force="army" style="--w:54px"><span class="zcard-corner">🔥</span><span class="zcard-emblem"><span class="zcard-icon">🔥</span></span><span class="zcard-name">Burn</span></div>
+                  <div class="zcard" data-force="wild" style="--w:54px"><span class="zcard-corner">★</span><span class="zcard-emblem"><span class="zcard-icon">🎯</span></span><span class="zcard-name">Shift</span></div>
+                </div>
+                <div class="game-turn">Your turn</div>
+              </div>
+            </div>
+
+            <div class="float-panel float-voice">
+              <div class="float-title"><svg class="zi" aria-hidden="true"><use href="#i-mic"/></svg> Voice chat</div>
+              <div class="avatar-row">
+                <span class="avatar is-speaking" style="--a:#4D84FF">M</span>
+                <span class="avatar" style="--a:#02DF82">J</span>
+                <span class="avatar" style="--a:#FFB020">L</span>
+                <span class="avatar" style="--a:#8D56FA">Y</span>
+              </div>
+              <div class="float-text">Maya is speaking…</div>
+            </div>
+            <div class="float-panel float-room">
+              <div class="float-label">Private room</div>
+              <div class="room-code"><span>B</span><span>R</span><span>A</span><span>V</span><span>O</span></div>
+              <div class="float-text">4 / 8 players · invite link copied</div>
+            </div>
+            <div class="float-panel float-toast">
+              <span class="toast-icon">+2</span>
+              <div><b>Strike stacked!</b><br />Leo draws 4</div>
+            </div>
+            <div class="float-panel float-react"><span>🔥</span><span>😂</span><span>👏</span><span>😱</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Banner -->
+
+  <!-- Forces strip -->
+  <section class="clients-section forces-strip">
+    <div class="container">
+      <div class="outer-box" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <h2 class="client-title">Four forces. Seven cards. One winner.</h2>
+        <div class="swiper-container">
+          <div class="swiper clients-swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><span class="force-chip" data-force="army">⚔️ Army</span></div>
+              <div class="swiper-slide"><span class="force-chip">2–8 players</span></div>
+              <div class="swiper-slide"><span class="force-chip" data-force="navy">⚓ Navy</span></div>
+              <div class="swiper-slide"><span class="force-chip">Voice chat</span></div>
+              <div class="swiper-slide"><span class="force-chip" data-force="air">✈️ Air</span></div>
+              <div class="swiper-slide"><span class="force-chip">Private rooms</span></div>
+              <div class="swiper-slide"><span class="force-chip" data-force="cyber">⚡ Cyber</span></div>
+              <div class="swiper-slide"><span class="force-chip">Emoji reactions</span></div>
+              <div class="swiper-slide"><span class="force-chip" data-force="wild">🎯 Wild cards</span></div>
+              <div class="swiper-slide"><span class="force-chip">120-card deck</span></div>
+              <div class="swiper-slide"><span class="force-chip">Free to play</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="process-section-h2 pt-0" id="how-it-works">
+    <div class="shape-dot-1 tm-gsap-img-parallax"><img src="images/icons/shape-21.png" alt="" /></div>
+    <div class="container">
+      <div class="sec-title text-center home2" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <span class="sub-title"><img class="icon-img animation__rotateY" src="images/icons/sub-title-shape-2.png" alt="" /> How It Works</span>
+        <h2 class="title text-reveal-anim">From download to <br />first hand in a minute</h2>
+      </div>
+      <div class="row g-24">
+        <!-- Step 1 -->
+        <div class="feature-block-h2 col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+          <div class="inner-block pb-0">
+            <div class="shape-1"><img src="images/icons/shape-20.png" alt="" /></div>
+            <div class="content-box">
+              <div class="icon-box"><div class="icon"><img src="images/icons/feature2-1.svg" alt="" /></div></div>
+              <h3 class="title h4">1. Get the app</h3>
+              <div class="text">ZONU! is free to play. Download it on the App Store or Google Play, then sign up with email or Google to save your stats.</div>
+            </div>
+            <div class="image-box" aria-hidden="true">
+              <div class="mini-phone">
+                <div class="mini-app-icon"><span class="zonu-logo-mark">Z</span></div>
+                <div class="mini-app-name">ZONU!</div>
+                <div class="mini-app-tag">Outplay your friends</div>
+                <div class="avatar-row">
+                  <span class="avatar" style="--a:#4D84FF">M</span><span class="avatar" style="--a:#02DF82">J</span><span class="avatar" style="--a:#FFB020">L</span><span class="avatar" style="--a:#E04DFF">S</span><span class="avatar" style="--a:#8D56FA">A</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="feature-block-h2 col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+          <div class="inner-block pb-0">
+            <div class="shape-2"><img src="images/icons/shape-33.png" alt="" /></div>
+            <div class="content-box">
+              <div class="icon-box"><div class="icon"><svg class="zi zi-lg" aria-hidden="true"><use href="#i-room"/></svg></div></div>
+              <h3 class="title h4">2. Create a private room</h3>
+              <div class="text">Pick how many players can join (2–8) and switch on the turn timer if your crew likes to take its time.</div>
+            </div>
+            <div class="image-box" aria-hidden="true">
+              <div class="mini-panel">
+                <div class="mini-row"><span>Max players</span><span class="stepper">− <b>8</b> +</span></div>
+                <div class="mini-row"><span>Turn timer</span><span class="toggle is-on"></span></div>
+                <div class="mini-row"><span>Voice chat</span><span class="toggle is-on"></span></div>
+                <div class="mini-btn">Create room</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="feature-block-h2 col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+          <div class="inner-block pb-0">
+            <div class="shape-1"><img src="images/icons/shape-20.png" alt="" /></div>
+            <div class="content-box">
+              <div class="icon-box"><div class="icon"><svg class="zi zi-lg" aria-hidden="true"><use href="#i-share"/></svg></div></div>
+              <h3 class="title h4">3. Share the code</h3>
+              <div class="text">Send the 5-letter room code or invite link, or invite online friends straight from your friends list.</div>
+            </div>
+            <div class="image-box" aria-hidden="true">
+              <div class="mini-panel">
+                <div class="room-code room-code-lg"><span>B</span><span>R</span><span>A</span><span>V</span><span>O</span></div>
+                <div class="mini-invite">
+                  <span class="avatar" style="--a:#02DF82">J</span>
+                  <div><b>Jay</b> invited you to room BRAVO</div>
+                  <span class="mini-btn mini-btn-sm">Join</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="feature-block-h2 col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+          <div class="inner-block pb-0">
+            <div class="shape-2"><img src="images/icons/shape-33.png" alt="" /></div>
+            <div class="content-box">
+              <div class="icon-box"><div class="icon"><img src="images/icons/feature2-4.svg" alt="" /></div></div>
+              <h3 class="title h4">4. Play, talk and trash-talk</h3>
+              <div class="text">Talk over voice chat, drop messages and fire off emoji reactions. First to empty their hand wins the round.</div>
+            </div>
+            <div class="image-box" aria-hidden="true">
+              <div class="mini-chat">
+                <div class="bubble"><span class="avatar" style="--a:#4D84FF">M</span><span class="bubble-text">Who's holding Armor? 👀</span></div>
+                <div class="bubble is-me"><span class="bubble-text">Not telling 😏</span></div>
+                <div class="bubble"><span class="avatar" style="--a:#FFB020">L</span><span class="bubble-text">ZONU!! 🚩</span></div>
+                <div class="mini-react"><span>🔥</span><span>😂</span><span>👏</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The deck -->
+  <section class="feature-section-h2 pt-0" id="deck">
+    <div class="shape-dot-1 tm-gsap-img-parallax"><img src="images/icons/shape-21.png" alt="" /></div>
+    <div class="container">
+      <div class="sec-title home2 text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <span class="sub-title"><img class="icon-img animation__rotateY" src="images/icons/sub-title-shape-2.png" alt="" /> The Deck</span>
+        <h2 class="title text-reveal-anim">120 cards. Four forces. <br />Endless comebacks.</h2>
+        <div class="button-box">
+          <a href="#download" class="theme-btn app-button" data-store="apple"><img src="images/icons/app-button-icon1.svg" alt="" /> <span class="btn-text">App Store</span></a>
+          <a href="#download" class="theme-btn app-button" data-store="google"><img class="top-0" src="images/icons/app-button-icon2.svg" alt="" /> <span class="btn-text">Google Play</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="outer-box" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+      <div class="swiper-container">
+        <div class="swiper feature-swiper-h2 deck-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><div class="feature-image-block-h2 pull-up">
+              <div class="zcard" data-force="army"><span class="zcard-corner">7</span><span class="zcard-emblem"><span class="zcard-icon">⚔️</span><span class="zcard-value">7</span></span><span class="zcard-name">Army</span><span class="zcard-corner is-bottom">7</span></div>
+              <p class="deck-caption">Number cards 1–9</p></div></div>
+            <div class="swiper-slide"><div class="feature-image-block-h2">
+              <div class="zcard" data-force="navy"><span class="zcard-corner">🔥</span><span class="zcard-emblem"><span class="zcard-icon">🔥</span></span><span class="zcard-name">Burn</span><span class="zcard-corner is-bottom">🔥</span></div>
+              <p class="deck-caption">Burn: skip the next player</p></div></div>
+            <div class="swiper-slide"><div class="feature-image-block-h2 pull-up">
+              <div class="zcard" data-force="air"><span class="zcard-corner">🔄</span><span class="zcard-emblem"><span class="zcard-icon">🔄</span></span><span class="zcard-name">Blast</span><span class="zcard-corner is-bottom">🔄</span></div>
+              <p class="deck-caption">Blast: reverse direction</p></div></div>
+            <div class="swiper-slide"><div class="feature-image-block-h2">
+              <div class="zcard" data-force="cyber"><span class="zcard-corner">+2</span><span class="zcard-emblem"><span class="zcard-icon">⚡</span><span class="zcard-value">+2</span></span><span class="zcard-name">Strike</span><span class="zcard-corner is-bottom">+2</span></div>
+              <p class="deck-caption">Strike: next player draws 2</p></div></div>
+            <div class="swiper-slide"><div class="feature-image-block-h2 pull-up">
+              <div class="zcard" data-force="army"><span class="zcard-corner">🛡️</span><span class="zcard-emblem"><span class="zcard-icon">🛡️</span></span><span class="zcard-name">Armor</span><span class="zcard-corner is-bottom">🛡️</span></div>
+              <p class="deck-caption">Armor: block a Strike</p></div></div>
+            <div class="swiper-slide"><div class="feature-image-block-h2">
+              <div class="zcard" data-force="navy"><span class="zcard-corner">⭐</span><span class="zcard-emblem"><span class="zcard-icon">⭐</span></span><span class="zcard-name">Elite</span><span class="zcard-corner is-bottom">⭐</span></div>
+              <p class="deck-caption">Elite: copy the card below</p></div></div>
+            <div class="swiper-slide"><div class="feature-image-block-h2 pull-up">
+              <div class="zcard" data-force="air"><span class="zcard-corner">🚁</span><span class="zcard-emblem"><span class="zcard-icon">🚁</span></span><span class="zcard-name">Air Support</span><span class="zcard-corner is-bottom">🚁</span></div>
+              <p class="deck-caption">Air Support: drop up to 2 more</p></div></div>
+            <div class="swiper-slide"><div class="feature-image-block-h2">
+              <div class="zcard" data-force="wild"><span class="zcard-corner">★</span><span class="zcard-emblem"><span class="zcard-icon">🎯</span></span><span class="zcard-name">Tactical Shift</span><span class="zcard-corner is-bottom">★</span></div>
+              <p class="deck-caption">Tactical Shift: choose the force</p></div></div>
+            <div class="swiper-slide"><div class="feature-image-block-h2 pull-up">
+              <div class="zcard" data-force="wild"><span class="zcard-corner">★</span><span class="zcard-emblem"><span class="zcard-icon">💣</span></span><span class="zcard-name">Bombardment</span><span class="zcard-corner is-bottom">★</span></div>
+              <p class="deck-caption">Bombardment: +4, or challenge it</p></div></div>
+            <div class="swiper-slide"><div class="feature-image-block-h2">
+              <div class="zcard" data-force="cyber"><span class="zcard-corner">9</span><span class="zcard-emblem"><span class="zcard-icon">⚡</span><span class="zcard-value">9</span></span><span class="zcard-name">Cyber</span><span class="zcard-corner is-bottom">9</span></div>
+              <p class="deck-caption">Four forces to match</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="feature-section-layout2 pt-0" id="features">
+    <div class="shape-24 tm-gsap-img-parallax"><img src="images/icons/shape-24.png" alt="" /></div>
+    <div class="container">
+      <div class="row">
+        <div class="feature-column col-xl-7 col-lg-7">
+          <div class="inner-column">
+            <div class="sec-title home2" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+              <span class="sub-title"><img class="icon-img animation__rotateY" src="images/icons/sub-title-shape-2.png" alt="" /> Features</span>
+              <h2 class="title text-reveal-anim">Built for game night, <br />wherever your friends are</h2>
+            </div>
+            <div class="row">
+              <div class="col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <div class="feature-box-2"><div class="inner-box">
+                  <div class="lines"></div><div class="hover-lines"></div>
+                  <div class="icon"><svg class="zi" aria-hidden="true"><use href="#i-mic"/></svg></div>
+                  <h3 class="title h4">Voice chat</h3>
+                  <div class="text">Talk while you play, with mute and a ring that shows who's speaking.</div>
+                </div></div>
+              </div>
+              <div class="col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                <div class="feature-box-2"><div class="inner-box">
+                  <div class="lines"></div><div class="hover-lines"></div>
+                  <div class="icon"><svg class="zi" aria-hidden="true"><use href="#i-chat"/></svg></div>
+                  <h3 class="title h4">Chat &amp; reactions</h3>
+                  <div class="text">Text chat with an emoji picker, plus reactions that float over players' avatars.</div>
+                </div></div>
+              </div>
+              <div class="col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <div class="feature-box-2"><div class="inner-box">
+                  <div class="lines"></div><div class="hover-lines"></div>
+                  <div class="icon"><svg class="zi" aria-hidden="true"><use href="#i-users"/></svg></div>
+                  <h3 class="title h4">Friends &amp; invites</h3>
+                  <div class="text">Add friends by username, see who's online and send room invites that pop up on their screen.</div>
+                </div></div>
+              </div>
+              <div class="col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                <div class="feature-box-2"><div class="inner-box">
+                  <div class="lines"></div><div class="hover-lines"></div>
+                  <div class="icon"><svg class="zi" aria-hidden="true"><use href="#i-refresh"/></svg></div>
+                  <h3 class="title h4">Reconnect anywhere</h3>
+                  <div class="text">Lost signal or switched networks? You go straight back to your seat with your hand.</div>
+                </div></div>
+              </div>
+              <div class="col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <div class="feature-box-2"><div class="inner-box">
+                  <div class="lines"></div><div class="hover-lines"></div>
+                  <div class="icon"><svg class="zi" aria-hidden="true"><use href="#i-shield"/></svg></div>
+                  <h3 class="title h4">Fair by design</h3>
+                  <div class="text">The server deals and checks every move, and nobody ever receives anyone else's cards.</div>
+                </div></div>
+              </div>
+              <div class="col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                <div class="feature-box-2"><div class="inner-box">
+                  <div class="lines"></div><div class="hover-lines"></div>
+                  <div class="icon"><svg class="zi" aria-hidden="true"><use href="#i-repeat"/></svg></div>
+                  <h3 class="title h4">One-tap rematch</h3>
+                  <div class="text">Everyone taps Rematch and the next round starts. Scores carry over across rounds.</div>
+                </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="images-column col-lg-5 col-xl-5">
+          <div class="inner-column">
+            <div class="image-box features-stage" aria-hidden="true">
+              <div class="images1" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="200">
+                <div class="card-stack">
+                  <div class="zcard" data-force="air" style="--w:130px"><span class="zcard-corner">5</span><span class="zcard-emblem"><span class="zcard-icon">✈️</span><span class="zcard-value">5</span></span><span class="zcard-name">Air</span><span class="zcard-corner is-bottom">5</span></div>
+                  <div class="zcard" data-force="cyber" style="--w:130px"><span class="zcard-corner">⭐</span><span class="zcard-emblem"><span class="zcard-icon">⭐</span></span><span class="zcard-name">Elite</span><span class="zcard-corner is-bottom">⭐</span></div>
+                  <div class="zcard" data-force="army" style="--w:130px"><span class="zcard-corner">2</span><span class="zcard-emblem"><span class="zcard-icon">⚔️</span><span class="zcard-value">2</span></span><span class="zcard-name">Army</span><span class="zcard-corner is-bottom">2</span></div>
+                </div>
+              </div>
+              <div class="images2" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <div class="zphone zphone-sm">
+                  <div class="zphone-screen">
+                    <div class="zphone-status"><span>9:41</span><span class="zphone-notch"></span><span>●●●</span></div>
+                    <div class="lobby-head"><span class="pill">Room <b>BRAVO</b></span><span class="pill">4 / 8</span></div>
+                    <ul class="lobby-list">
+                      <li><span class="avatar is-speaking" style="--a:#4D84FF">M</span><span>Maya <small>Host</small></span><svg class="zi" aria-hidden="true"><use href="#i-mic"/></svg></li>
+                      <li><span class="avatar" style="--a:#02DF82">J</span><span>Jay</span><svg class="zi" aria-hidden="true"><use href="#i-mic"/></svg></li>
+                      <li><span class="avatar" style="--a:#FFB020">L</span><span>Leo <small>Guest</small></span><svg class="zi is-muted" aria-hidden="true"><use href="#i-mic"/></svg></li>
+                      <li><span class="avatar" style="--a:#8D56FA">Y</span><span>You</span><svg class="zi" aria-hidden="true"><use href="#i-mic"/></svg></li>
+                    </ul>
+                    <div class="lobby-chat">
+                      <div class="bubble"><span class="bubble-text">Rematch? 😤</span></div>
+                      <div class="bubble is-me"><span class="bubble-text">Always 🔥</span></div>
+                    </div>
+                    <div class="lobby-btn">Rematch · 3 / 4 ready</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to play -->
+  <section class="cta-section-layout2 pt-0" id="how-to-play">
+    <div class="outer-box">
+      <div class="container">
+        <div class="sec-title home2 text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+          <span class="sub-title"><img class="icon-img animation__rotateY" src="images/icons/sub-title-shape-2.png" alt="" /> How To Play</span>
+          <h2 class="title text-reveal-anim">Match the force, <br />the number or the action</h2>
+          <div class="text rules-intro">Everyone starts with 7 cards. On your turn, play a card that matches the active force, the number or the action, or draw one. The first player to empty their hand wins the round.</div>
+        </div>
+
+        <div class="rules-forces" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+          <div class="rules-force"><div class="zcard" data-force="army" style="--w:96px"><span class="zcard-corner">⚔️</span><span class="zcard-emblem"><span class="zcard-icon">⚔️</span></span><span class="zcard-name">Army</span></div><span>Army</span></div>
+          <div class="rules-force"><div class="zcard" data-force="navy" style="--w:96px"><span class="zcard-corner">⚓</span><span class="zcard-emblem"><span class="zcard-icon">⚓</span></span><span class="zcard-name">Navy</span></div><span>Navy</span></div>
+          <div class="rules-force"><div class="zcard" data-force="air" style="--w:96px"><span class="zcard-corner">✈️</span><span class="zcard-emblem"><span class="zcard-icon">✈️</span></span><span class="zcard-name">Air</span></div><span>Air</span></div>
+          <div class="rules-force"><div class="zcard" data-force="cyber" style="--w:96px"><span class="zcard-corner">⚡</span><span class="zcard-emblem"><span class="zcard-icon">⚡</span></span><span class="zcard-name">Cyber</span></div><span>Cyber</span></div>
+        </div>
+
+        <div class="row g-3 rules-grid">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800">
+            <div class="rule-card"><span class="rule-icon">1–9</span><div><h3 class="h5">Number cards</h3><p>Plain cards. There are two of each number in every force.</p></div></div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="rule-card"><span class="rule-icon">🔥</span><div><h3 class="h5">Burn</h3><p>Skip the next player.</p></div></div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="rule-card"><span class="rule-icon">🔄</span><div><h3 class="h5">Blast</h3><p>Reverse the direction of play. With 2 players it works as a skip.</p></div></div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800">
+            <div class="rule-card"><span class="rule-icon">+2</span><div><h3 class="h5">Strike</h3><p>The next player draws 2. Strikes can be stacked, and Armor blocks them.</p></div></div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="rule-card"><span class="rule-icon">🛡️</span><div><h3 class="h5">Armor</h3><p>Play it on an incoming Strike to cancel the draw.</p></div></div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="rule-card"><span class="rule-icon">⭐</span><div><h3 class="h5">Elite</h3><p>Copies the effect (Burn, Blast or Strike) of the card it's played on.</p></div></div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800">
+            <div class="rule-card"><span class="rule-icon">🚁</span><div><h3 class="h5">Air Support</h3><p>Also drop up to 2 more cards of the same force.</p></div></div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="rule-card is-wild"><span class="rule-icon">🎯</span><div><h3 class="h5">Tactical Shift <small>Wild</small></h3><p>Choose the force.</p></div></div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <div class="rule-card is-wild"><span class="rule-icon">💣</span><div><h3 class="h5">Bombardment <small>Wild</small></h3><p>Choose the force, and the next player draws 4, unless they challenge. If you were holding a card of the active force, <em>you</em> draw 4. If not, they draw 6.</p></div></div>
+          </div>
+        </div>
+
+        <div class="row g-3 rules-callouts">
+          <div class="col-md-6" data-aos="fade-up" data-aos-duration="800">
+            <div class="rule-callout">
+              <span class="rule-callout-badge">ZONU!</span>
+              <h3 class="h5">Call it on your last card</h3>
+              <p>Down to one card? Hit <b>ZONU!</b> If someone taps 🚩 <b>Catch</b> before your next turn, you draw 2.</p>
+            </div>
+          </div>
+          <div class="col-md-6" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <div class="rule-callout">
+              <span class="rule-callout-badge">🏆</span>
+              <h3 class="h5">Scoring</h3>
+              <p>The winner scores the points left in everyone else's hands: number cards count their value, actions 20 and wilds 50.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download CTA -->
+  <section class="cta-section-two-layout2 pt-0" id="download">
+    <div class="outer-box">
+      <div class="bg bg-image"><img src="images/background/cta-bg-1.jpg" alt="" /></div>
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-5 col-lg-6">
+            <div class="sec-title text-center mb-0 home2" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+              <span class="sub-title"><img class="icon-img animation__rotateY" src="images/icons/sub-title-shape-2.png" alt="" /> Free to play · Beta</span>
+              <h2 class="title mb-30 text-reveal-anim">Gather your squad. <br />Deal the first hand.</h2>
+              <div class="text cta-note">ZONU! is in beta and coming soon to the App Store and Google Play.</div>
+              <div class="button-box">
+                <a href="#download" class="theme-btn app-button store-button" data-store="apple"><img src="images/icons/app-button-icon1.svg" alt="" /> <span class="btn-text"><span class="btn-sub">Download on the</span>App Store</span></a>
+                <a href="#download" class="theme-btn app-button store-button" data-store="google"><img class="top-0" src="images/icons/app-button-icon2.svg" alt="" /> <span class="btn-text"><span class="btn-sub">Get it on</span>Google Play</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="image-box cta-fan" aria-hidden="true">
+        <div class="zcard" data-force="army" style="--w:150px"><span class="zcard-corner">9</span><span class="zcard-emblem"><span class="zcard-icon">⚔️</span><span class="zcard-value">9</span></span><span class="zcard-name">Army</span><span class="zcard-corner is-bottom">9</span></div>
+        <div class="zcard" data-force="navy" style="--w:150px"><span class="zcard-corner">+2</span><span class="zcard-emblem"><span class="zcard-icon">⚓</span><span class="zcard-value">+2</span></span><span class="zcard-name">Strike</span><span class="zcard-corner is-bottom">+2</span></div>
+        <div class="zcard" data-force="wild" style="--w:150px"><span class="zcard-corner">★</span><span class="zcard-emblem"><span class="zcard-icon">🎯</span></span><span class="zcard-name">Tactical Shift</span><span class="zcard-corner is-bottom">★</span></div>
+        <div class="zcard" data-force="air" style="--w:150px"><span class="zcard-corner">🚁</span><span class="zcard-emblem"><span class="zcard-icon">🚁</span></span><span class="zcard-name">Air Support</span><span class="zcard-corner is-bottom">🚁</span></div>
+        <div class="zcard" data-force="cyber" style="--w:150px"><span class="zcard-corner">🛡️</span><span class="zcard-emblem"><span class="zcard-icon">🛡️</span></span><span class="zcard-name">Armor</span><span class="zcard-corner is-bottom">🛡️</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faqs-section-layout2 pt-0" id="faq">
+    <div class="shape-dot-1 tm-gsap-img-parallax"><img src="images/icons/shape-21.png" alt="" /></div>
+    <div class="container">
+      <div class="sec-title home2 text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <span class="sub-title"><img class="icon-img animation__rotateY" src="images/icons/sub-title-shape-2.png" alt="" /> FAQ</span>
+        <h2 class="title text-reveal-anim">Questions before <br />your first hand?</h2>
+      </div>
+      <div class="row">
+        <div class="col-lg-10 mx-auto">
+          <div class="accordion-home-two" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+            <ul class="accordion-box">
+              <li class="accordion block active-block">
+                <button type="button" class="acc-btn active" aria-expanded="true"><span class="number">01.</span> Is ZONU! free, and when can I get it?
+                  <span class="icon"><svg class="zi" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+                <div class="acc-content current"><div class="content"><div class="text">ZONU! is free to play during the beta. It is coming soon to the App Store and Google Play, and the download buttons on this site will link to the stores as soon as it is live.</div></div></div>
+              </li>
+              <li class="accordion block">
+                <button type="button" class="acc-btn" aria-expanded="false"><span class="number">02.</span> How many people can play?
+                  <span class="icon"><svg class="zi" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+                <div class="acc-content"><div class="content"><div class="text">Each private room holds 2 to 8 players. The host picks the maximum when creating the room and can start the round whenever everyone is in.</div></div></div>
+              </li>
+              <li class="accordion block">
+                <button type="button" class="acc-btn" aria-expanded="false"><span class="number">03.</span> Do I need an account to play?
+                  <span class="icon"><svg class="zi" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+                <div class="acc-content"><div class="content"><div class="text">Sign up with email and password or with Google to get a unique username, saved stats, recent games, the leaderboard and friends. Friends you invite can still jump into your room as guests, but guest games aren't recorded.</div></div></div>
+              </li>
+              <li class="accordion block">
+                <button type="button" class="acc-btn" aria-expanded="false"><span class="number">04.</span> How do my friends join my game?
+                  <span class="icon"><svg class="zi" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+                <div class="acc-content"><div class="content"><div class="text">Share your room's 5-letter code or invite link. If you're already friends in ZONU!, you can see who's online and send an invite that pops up on their screen.</div></div></div>
+              </li>
+              <li class="accordion block">
+                <button type="button" class="acc-btn" aria-expanded="false"><span class="number">05.</span> Is voice chat private?
+                  <span class="icon"><svg class="zi" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+                <div class="acc-content"><div class="content"><div class="text">Voice goes directly between the players' devices (peer-to-peer) and never passes through our game servers. On some strict networks it travels through an encrypted relay so you can still connect. You can mute yourself at any time.</div></div></div>
+              </li>
+              <li class="accordion block">
+                <button type="button" class="acc-btn" aria-expanded="false"><span class="number">06.</span> Can anyone see my cards or cheat?
+                  <span class="icon"><svg class="zi" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+                <div class="acc-content"><div class="content"><div class="text">No. The server deals the cards and checks every move, and your device only ever receives your own hand. Nobody, not even the host, can see what you're holding.</div></div></div>
+              </li>
+              <li class="accordion block">
+                <button type="button" class="acc-btn" aria-expanded="false"><span class="number">07.</span> What happens if I lose connection?
+                  <span class="icon"><svg class="zi" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+                <div class="acc-content"><div class="content"><div class="text">Open ZONU! again and you return to your seat with your hand. If the room has a turn timer, your turns are auto-played while you're away so the game keeps moving.</div></div></div>
+              </li>
+              <li class="accordion block">
+                <button type="button" class="acc-btn" aria-expanded="false"><span class="number">08.</span> Can I block someone?
+                  <span class="icon"><svg class="zi" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+                <div class="acc-content"><div class="content"><div class="text">Yes. Blocking a signed-in player hides their chat, reactions and voice, removes them from your friends, and stops their friend requests and invites. They aren't told. To report a player, <a href="support.html">contact support</a>.</div></div></div>
+              </li>
+              <li class="accordion block mb-0">
+                <button type="button" class="acc-btn" aria-expanded="false"><span class="number">09.</span> How do I delete my account?
+                  <span class="icon"><svg class="zi" aria-hidden="true"><use href="#i-plus"/></svg></span></button>
+                <div class="acc-content"><div class="content"><div class="text">Send a request from the <a href="delete-account.html">account deletion page</a> and we'll delete your account and its data. See the <a href="privacy.html">privacy policy</a> for details.</div></div></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer footer-style-two">
+    <div class="scroll-text" aria-hidden="true">
+      <span class="footer-stoke-text title-stroke-text text1">ZONU!</span>
+    </div>
+    <div class="footer-shape tm-gsap-img-parallax"><img src="images/background/footer-shape.png" alt="" /></div>
+    <div class="footer-shape2"><img src="images/background/footer-shape2.png" alt="" /></div>
+    <div class="container">
+      <div class="footer-newsletter-content footer-help">
+        <h2 class="title" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Need a hand? <span class="d-xl-block">We're here to help.</span></h2>
+        <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">Questions, bug reports, player reports or ideas. Send us a message and we'll get back to you.</p>
+        <a href="support.html" class="btn-style-five theme-btn" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">Contact support <svg class="zi ms-2" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="footer-widget-wrapper">
+        <div class="row">
+          <div class="col-xl-5 col-lg-6 col-md-6">
+            <div class="footer-widget-items">
+              <div class="widget-head">
+                <a href="#home" class="zonu-logo footer-logo"><span class="zonu-logo-mark">Z</span><span class="zonu-logo-word">ZONU<b>!</b></span></a>
+              </div>
+              <div class="footer-content">
+                <p>A fast tactical card game for groups of friends. Four forces, private rooms for 2–8 players, and voice chat, text chat and emoji reactions built in.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-2 col-lg-6 col-md-6">
+            <div class="footer-widget-items">
+              <div class="widget-head"><h3 class="title h6">Game</h3></div>
+              <ul class="user-links">
+                <li><a href="#how-it-works">How it works</a></li>
+                <li><a href="#deck">The deck</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-to-play">How to play</a></li>
+                <li><a href="#faq">FAQ</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xl-2 col-lg-6 col-md-6">
+            <div class="footer-widget-items">
+              <div class="widget-head"><h3 class="title h6">Help</h3></div>
+              <ul class="user-links">
+                <li><a href="support.html">Support</a></li>
+                <li><a href="delete-account.html">Delete account</a></li>
+                <li><a href="privacy.html">Privacy policy</a></li>
+                <li><a href="terms.html">Terms of use</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xl-3 col-lg-6 col-md-6">
+            <div class="footer-widget-items footer-download-app-items">
+              <div class="widget-head mb-0"><h3 class="title h6">Download ZONU! <span class="d-xl-block">and start a room</span></h3></div>
+              <div class="button-box">
+                <a href="#download" class="theme-btn app-button" data-store="apple"><img src="images/icons/app-button-icon1.svg" alt="" /> <span class="btn-text">App Store</span></a>
+                <a href="#download" class="theme-btn app-button" data-store="google"><img class="top-0" src="images/icons/app-button-icon2.svg" alt="" /> <span class="btn-text">Google Play</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom2">
+        <p>© <span data-year>2026</span> ZONU!. All rights reserved.</p>
+        <ul class="policy-link">
+          <li><a href="terms.html">Terms of use</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/swiper.min.js"></script>
+<script src="js/aos.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/splitType.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
